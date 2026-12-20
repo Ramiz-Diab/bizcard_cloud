@@ -31,6 +31,11 @@ class _FormScreenState extends State<FormScreen> {
     super.initState();
     if (_isEdit) {
       // TODO 9: عبّي الـ 4 controllers بحقول widget.editing!
+      final card = widget.editing!;
+      _name.text = card.name;
+      _job.text = card.job;
+      _phone.text = card.phone;
+      _site.text = card.site;
     }
   }
 
@@ -66,6 +71,10 @@ class _FormScreenState extends State<FormScreen> {
         // TODO 10: حدّث مستند widget.editing! بـ card.toMap()،
         //          استنى Firestore، وبعدها: if (!mounted) return;
         //          الرسالة 'הכרטיס עודכן'، وسكّر هذه الشاشة
+        await CardsDb.cards.doc(widget.editing!.id).update(card.toMap());
+        if (!mounted) return;
+        _showMessage('הכרטיס עודכן');
+        Navigator.pop(context);
       }
     } on FirebaseException catch (e) {
       // قوانين الحماية رفضت (أو صار خطأ ثاني).

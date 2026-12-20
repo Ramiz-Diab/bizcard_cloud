@@ -21,6 +21,12 @@ class CardScreen extends StatelessWidget {
             onPressed: () {
               // TODO 8: افتح FormScreen بوضع التعديل لهذه البطاقة،
               //         بدل هذه الشاشة (مش فوقها)
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => FormScreen(editing: card),
+                ),
+              );
             },
           ),
         ],
