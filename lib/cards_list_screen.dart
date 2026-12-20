@@ -40,6 +40,9 @@ class _CardsListScreenState extends State<CardsListScreen> {
       // TODO 12: احذف مستند هذه البطاقة من CardsDb.cards،
       //          استنى Firestore، وبعدها: if (!mounted) return;
       //          وبعدها الرسالة 'נמחק'
+      await CardsDb.cards.doc(card.id).delete();
+      if (!mounted) return;
+      _showMessage('נמחק');
     } on FirebaseException catch (e) {
       if (!mounted) return;
       _showMessage('Firestore: ${e.code}');
@@ -114,6 +117,7 @@ class _CardsListScreenState extends State<CardsListScreen> {
                               },
                               onLongPress: () {
                                 // TODO 11: اسأل إذا بدنا نحذف هذه البطاقة
+                                _askDelete(card);
                               },
                             ),
                         ],
