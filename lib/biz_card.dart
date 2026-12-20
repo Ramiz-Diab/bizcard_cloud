@@ -1,11 +1,11 @@
-// One business card.
+// بطاقة أعمال وحدة.
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class BizCard {
-  // The name of the document in Firestore. '' = not saved yet.
-  // It is NOT saved as a field inside the document.
+  // اسم المستند بـ Firestore. إذا '' يعني البطاقة لسا ما انحفظت.
+  // الـ id ما بينحفظ كحقل جوّا المستند.
   final String id;
-  // The 4 fields that are saved in the document.
+  // الحقول الأربعة اللي بتنحفظ بالمستند.
   final String name;
   final String job;
   final String phone;
@@ -19,12 +19,12 @@ class BizCard {
     required this.site,
   });
 
-  // From a card to the fields of a document. No id here!
+  // بتحوّل البطاقة لحقول مستند. بدون id هون!
   Map<String, dynamic> toMap() {
     return {'name': name, 'job': job, 'phone': phone, 'site': site};
   }
 
-  // From a document that came from Firestore to a card.
+  // بتحوّل مستند إجا من Firestore لبطاقة.
   factory BizCard.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data() ?? {};
     return BizCard(
@@ -36,7 +36,7 @@ class BizCard {
     );
   }
 
-  // The same card, with the id that Firestore gave it.
+  // نفس البطاقة، بس مع الـ id اللي أعطاه Firestore.
   BizCard withId(String newId) {
     return BizCard(id: newId, name: name, job: job, phone: phone, site: site);
   }

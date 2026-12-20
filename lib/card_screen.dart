@@ -1,4 +1,4 @@
-// Shows one business card.
+// شاشة بتعرض بطاقة وحدة.
 import 'package:flutter/material.dart';
 
 import 'biz_card.dart';
@@ -19,8 +19,8 @@ class CardScreen extends StatelessWidget {
             icon: const Icon(Icons.edit),
             tooltip: 'ערוך',
             onPressed: () {
-              // TODO 8: open FormScreen in edit mode for this card,
-              //         INSTEAD of this screen (not on top of it)
+              // TODO 8: افتح FormScreen بوضع التعديل لهذه البطاقة،
+              //         بدل هذه الشاشة (مش فوقها)
             },
           ),
         ],
@@ -62,7 +62,7 @@ class CardScreen extends StatelessWidget {
     );
   }
 
-  // One line on the card: an icon and a value (only if there is a value).
+  // سطر واحد بالبطاقة: أيقونة وقيمة (بس إذا في قيمة).
   Widget _line(IconData icon, String value) {
     if (value.isEmpty) return const SizedBox.shrink();
     return Padding(

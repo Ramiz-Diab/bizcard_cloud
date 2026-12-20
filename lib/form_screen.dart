@@ -1,4 +1,4 @@
-// The form: creates a new card, or edits a card that already exists.
+// النموذج: بيعمل بطاقة جديدة، أو بيعدّل بطاقة موجودة.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
@@ -8,7 +8,7 @@ import 'cards_db.dart';
 import 'cards_list_screen.dart';
 
 class FormScreen extends StatefulWidget {
-  // null = a new card. A card = edit mode for that card.
+  // null = بطاقة جديدة. إذا في بطاقة = وضع التعديل لهذه البطاقة.
   final BizCard? editing;
 
   const FormScreen({super.key, this.editing});
@@ -30,11 +30,11 @@ class _FormScreenState extends State<FormScreen> {
   void initState() {
     super.initState();
     if (_isEdit) {
-      // TODO 9: fill the 4 controllers with the fields of widget.editing!
+      // TODO 9: عبّي الـ 4 controllers بحقول widget.editing!
     }
   }
 
-  // Saves the form: a new card (Create) or the same card (Update).
+  // بتحفظ النموذج: بطاقة جديدة (إضافة) أو نفس البطاقة (تعديل).
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     final card = BizCard(
@@ -45,39 +45,41 @@ class _FormScreenState extends State<FormScreen> {
     );
     try {
       if (!_isEdit) {
-        // ===== Create =====
+        // ===== إضافة =====
         final data = card.toMap();
         data['createdAt'] = FieldValue.serverTimestamp();
+        // منبعت البطاقة لـ Firestore ومنستنى الجواب. doc هو المستند الجديد.
         final doc = await CardsDb.cards.add(data);
+        // نسخة من البطاقة مع الـ id اللي اختاره Firestore.
         final saved = card.withId(doc.id);
+        // إذا المستخدم سكّر الشاشة وإحنا نستنى، منوقف هون.
         if (!mounted) return;
+        // منبلّغ المستخدم، منفضّي النموذج، ومنفتح البطاقة المحفوظة.
         _showMessage('נשמר בענן');
         _clearForm();
         Navigator.push(
           context,
           MaterialPageRoute(builder: (context) => CardScreen(card: saved)),
         );
-        // TODO 3: if (!mounted) return; then: message 'נשמר בענן',
-        //         _clearForm(), and open CardScreen with saved
       } else {
-        // ===== Update =====
-        // TODO 10: update the document of widget.editing! with card.toMap(),
-        //          wait for Firestore, then: if (!mounted) return;
-        //          message 'הכרטיס עודכן', and close this screen
+        // ===== تعديل =====
+        // TODO 10: حدّث مستند widget.editing! بـ card.toMap()،
+        //          استنى Firestore، وبعدها: if (!mounted) return;
+        //          الرسالة 'הכרטיס עודכן'، وسكّر هذه الشاشة
       }
     } on FirebaseException catch (e) {
-      // The security rules said no (or something else went wrong).
+      // قوانين الحماية رفضت (أو صار خطأ ثاني).
       _showMessage('Firestore: ${e.code}');
     }
   }
 
-  // A short message at the bottom. An older message is removed first.
+  // رسالة قصيرة تحت. الرسالة القديمة بتنشال أول.
   void _showMessage(String text) {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
 
-  // Empties the 4 fields, so the next card can be typed right away.
+  // بتفضّي الخانات الأربعة، لتكتب البطاقة الجاي على طول.
   void _clearForm() {
     _name.clear();
     _job.clear();

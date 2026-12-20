@@ -1,4 +1,4 @@
-// "My cards": a live list of all the cards in Firestore.
+// "بطاقاتي": قائمة حيّة بكل البطاقات اللي بـ Firestore.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
@@ -14,10 +14,10 @@ class CardsListScreen extends StatefulWidget {
 }
 
 class _CardsListScreenState extends State<CardsListScreen> {
-  // ===== Delete: ask first, then delete =====
+  // ===== حذف: منسأل أول، وبعدها منحذف =====
   Future<void> _askDelete(BizCard card) async {
-    // showDialog waits until the dialog is closed, and returns
-    // what the button sent with Navigator.pop: true or false.
+    // showDialog بتستنى لحد ما النافذة تتسكّر، وبترجّع
+    // القيمة اللي بعتها الزر مع Navigator.pop: يا true يا false.
     final yes = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -37,16 +37,16 @@ class _CardsListScreenState extends State<CardsListScreen> {
     );
     if (yes != true) return;
     try {
-      // TODO 12: delete the document of this card from CardsDb.cards,
-      //          wait for Firestore, then: if (!mounted) return;
-      //          and the message 'נמחק'
+      // TODO 12: احذف مستند هذه البطاقة من CardsDb.cards،
+      //          استنى Firestore، وبعدها: if (!mounted) return;
+      //          وبعدها الرسالة 'נמחק'
     } on FirebaseException catch (e) {
       if (!mounted) return;
       _showMessage('Firestore: ${e.code}');
     }
   }
 
-  // A short message at the bottom. An older message is removed first.
+  // رسالة قصيرة تحت. الرسالة القديمة بتنشال أول.
   void _showMessage(String text) {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
@@ -65,15 +65,15 @@ class _CardsListScreenState extends State<CardsListScreen> {
               child: FilledButton.icon(
                 icon: const Icon(Icons.add),
                 label: const Text('כרטיס חדש'),
-                // The form is under this screen, and it is already empty.
+                // النموذج موجود تحت هذه الشاشة، وهو أصلاً فاضي.
                 onPressed: () => Navigator.pop(context),
               ),
             ),
           ),
           Expanded(
-            // ===== Read: a live stream from Firestore =====
+            // ===== قراءة: بث حيّ من Firestore =====
             child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-              // TODO 4: the cards, newest first, as a live stream
+              // TODO 4: البطاقات، الأحدث أول، كبث حيّ (stream)
               stream: null,
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
@@ -82,10 +82,10 @@ class _CardsListScreenState extends State<CardsListScreen> {
                 if (!snapshot.hasData) {
                   return const Center(child: CircularProgressIndicator());
                 }
-                // TODO 5: turn every document in snapshot.data!.docs
-                //         into a BizCard
+                // TODO 5: حوّل كل مستند بـ snapshot.data!.docs
+                //         لـ BizCard
                 final cards = <BizCard>[];
-                // TODO 6: how many cards? for example: '3 כרטיסים בענן'
+                // TODO 6: كم بطاقة في؟ مثلاً: '3 כרטיסים בענן'
                 final countText = '';
                 return Column(
                   children: [
@@ -99,10 +99,10 @@ class _CardsListScreenState extends State<CardsListScreen> {
                               title: Text(card.name),
                               subtitle: Text(card.job),
                               onTap: () {
-                                // TODO 7: open CardScreen with this card
+                                // TODO 7: افتح CardScreen مع هذه البطاقة
                               },
                               onLongPress: () {
-                                // TODO 11: ask to delete this card
+                                // TODO 11: اسأل إذا بدنا نحذف هذه البطاقة
                               },
                             ),
                         ],
